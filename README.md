@@ -213,6 +213,6 @@ python -m src.evaluate --data_dir ./data/Vortex-small --checkpoint unet_circuitn
 
 - **Author:** Padmapriya C J
 - **Degree Program:** B.Tech in Electronics and Communication Engineering (ECE), pursuing a Minor Degree in Computer Science and Engineering (CSE)
-- **Course:** CST 481 - Minors Mini Project
+- **Course:** CSD 481 - Minors Mini Project
 - **Institution:** NSS College of Engineering, Palakkad (Affiliated with APJ Abdul Kalam Technological University - KTU)
 - **Domain:** VLSI Physical Design Automation
