@@ -4,7 +4,6 @@
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C?logo=pytorch&logoColor=white)
 ![Domain](https://img.shields.io/badge/Domain-VLSI%20Physical%20Design-003366)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
 
 An end-to-end Machine Learning pipeline for **early routing congestion prediction and Design Rule Check (DRC) hotspot diagnosis** in VLSI physical design. Developed using authentic physical layout databases from the open-source **CircuitNet** dataset (featuring open RISC-V processor architectures such as Vortex).
 
@@ -161,7 +160,6 @@ circuitnet-routing-congestion-prediction/
 │   ├── train.py                        # Command-line training pipeline
 │   └── evaluate.py                     # Command-line evaluation and visualization renderer
 ├── .gitignore                          # Standard ignore rules for caches, data, and build files
-├── LICENSE                             # MIT Open-Source License
 ├── README.md                           # Comprehensive technical repository overview
 └── requirements.txt                    # Python dependency specifications
 ```
@@ -211,14 +209,10 @@ python -m src.evaluate --data_dir ./data/Vortex-small --checkpoint unet_circuitn
 
 ---
 
-## 👥 Authors & Academic Context
+## 🎓 Academic Context & Author
 
-- **Course:** CSD 481 Minors Mini Project
-- **Institution:** NSS College of Engineering (Affiliated with APJ Abdul Kalam Technological University)
-- **Domain:** VLSI Physical Design Automation (Electronics & Communication Engineering)
-
----
-
-## 📜 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+- **Author:** Padmapriya C J
+- **Degree Program:** B.Tech in Electronics and Communication Engineering (ECE), pursuing a Minor Degree in Computer Science and Engineering (CSE)
+- **Course:** CST 481 - Minors Mini Project
+- **Institution:** NSS College of Engineering, Palakkad (Affiliated with APJ Abdul Kalam Technological University - KTU)
+- **Domain:** VLSI Physical Design Automation
