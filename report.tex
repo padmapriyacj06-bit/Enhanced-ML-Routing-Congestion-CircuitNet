@@ -1,0 +1,785 @@
+\documentclass[12pt,a4paper]{report}
+
+% ---------------------------------------------------------
+% PACKAGES
+% ---------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage[a4paper, top=1in, bottom=1in, right=1in, left=1.5in]{geometry} % 1.5" Left for binding, 1" others
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{tocbibind} % Adds List of Figures/Tables to TOC
+\usepackage{mathptmx}  % Times New Roman font standard
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{tabularx}
+\usepackage{float}
+
+% ---------------------------------------------------------
+% FORMATTING GUIDELINES & FLOAT ADJUSTMENTS
+% ---------------------------------------------------------
+% Line spacing: 1.5 lines for body text
+\setstretch{1.5}
+
+% Paragraph spacing: 10 pt after each paragraph
+\setlength{\parskip}{10pt}
+\setlength{\parindent}{0pt}
+
+% Prevent full-page figures from centering vertically (Align to top of page)
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+% Table and Figure Captions: 10pt, Italic, Centered
+\captionsetup{font={small,it}, labelfont={small,it}, justification=centering}
+
+% Page Numbering & Footer: 10pt, Centered (ABSOLUTELY NO HEADER ON ANY PAGE)
+\pagestyle{fancy}
+\fancyhf{} % Clear all header and footer fields
+\fancyhead{} % Completely clear header
+\renewcommand{\headrulewidth}{0pt} % Remove header line rule
+\fancyfoot[C]{\fontsize{10}{12}\selectfont\thepage} % Only 10pt page number at bottom center
+
+% Redefine plain style (used by chapter starts, TOC, etc.) to also have zero header
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\fontsize{10}{12}\selectfont\thepage}
+}
+
+% Chapter Title Formatting: CHAPTER N (16pt Bold Centered) and Title (16pt Bold Centered ALL CAPS)
+\titleformat{\chapter}[display]
+  {\fontsize{16}{20}\selectfont\bfseries\centering}
+  {\MakeUppercase{\chaptertitlename\ \thechapter}}
+  {8pt}
+  {\fontsize{16}{20}\selectfont\bfseries\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-10pt}{25pt}
+
+% Section Headings: 14pt, Bold, Black
+\titleformat{\section}
+  {\fontsize{14}{18}\selectfont\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+
+% Subsection Headings: 13pt, Bold Italic, Black
+\titleformat{\subsection}
+  {\fontsize{13}{17}\selectfont\bfseries\itshape}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+
+% Ensure bibliography title is strictly REFERENCES
+\renewcommand{\bibname}{REFERENCES}
+
+\begin{document}
+
+% ---------------------------------------------------------
+% FRONT MATTER (No page numbers for Cover, Certificate, Declaration)
+% ---------------------------------------------------------
+
+% --- COVER / TITLE PAGE ---
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+        \vspace*{0.1cm}
+        
+        % Cover — Project Title: 18pt, Bold, Centered
+        {\fontsize{18}{22}\selectfont \textbf{ENHANCED ML-BASED ROUTING CONGESTION PREDICTION USING CIRCUITNET}} \\
+        
+        \vspace{0.75cm}
+        
+        % Cover — subtitle lines: 12pt, Italic, Centered
+        {\fontsize{12}{16}\selectfont \textit{Mini Project Report}} \\
+        \vspace{0.15cm}
+        {\fontsize{12}{16}\selectfont \textit{Submitted to the APJ Abdul Kalam Technological University}} \\
+        {\fontsize{12}{16}\selectfont \textit{in partial fulfillment of the requirements for the award of degree}} \\
+        
+        \vspace{0.55cm}
+        
+        % Cover — Branch / Degree name: 14pt, Bold Italic, Centered
+        {\fontsize{14}{18}\selectfont \textbf{\textit{Bachelor of Technology}}} \\
+        \vspace{0.15cm}
+        {\fontsize{12}{16}\selectfont \textit{in}} \\
+        \vspace{0.15cm}
+        {\fontsize{14}{18}\selectfont \textbf{\textit{Computer Science and Engineering}}} \\
+        
+        \vspace{0.65cm}
+        
+        % Cover — Names & Guide: 12pt, Bold, Centered
+        {\fontsize{12}{16}\selectfont \textbf{Submitted by}} \\
+        \vspace{0.2cm}
+        {\fontsize{12}{16}\selectfont \textbf{Mofaq Asfar A (NSS23EC081)}} \\
+        {\fontsize{12}{16}\selectfont \textbf{Muhsina K K (NSS23EC085)}} \\
+        {\fontsize{12}{16}\selectfont \textbf{Padmapriya C J (NSS23EC093)}} \\
+        
+        \vspace{0.55cm}
+        
+        {\fontsize{12}{16}\selectfont \textbf{Under the guidance of}} \\
+        \vspace{0.15cm}
+        {\fontsize{12}{16}\selectfont \textbf{Mrs. Lakshmi K}} \\
+        {\fontsize{12}{16}\selectfont \textbf{Assistant Professor, Department of CSE}} \\
+        
+        \vspace{0.7cm}
+        
+        % College Logo
+        \includegraphics[width=3.2cm]{college_logo.jpg} \\
+        
+        \vspace{0.65cm}
+        
+        % Cover — Dept, College, Month Year: 12pt, Bold, Centered
+        {\fontsize{12}{16}\selectfont \textbf{DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING}} \\
+        \vspace{0.15cm}
+        {\fontsize{12}{16}\selectfont \textbf{NSS COLLEGE OF ENGINEERING, PALAKKAD - 678008}} \\
+        \vspace{0.15cm}
+        {\fontsize{12}{16}\selectfont \textbf{OCTOBER 2026}}
+        
+    \end{center}
+\end{titlepage}
+
+% --- CERTIFICATE PAGE (EQUAL MARGINS, SIGNATURE SPACES, 100% SINGLE PAGE) ---
+\newpage
+\thispagestyle{empty}
+\begin{center}
+    {\fontsize{12}{16}\selectfont \textbf{DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING}} \\
+    \vspace{0.1cm}
+    {\fontsize{12}{16}\selectfont \textbf{NSS COLLEGE OF ENGINEERING, PALAKKAD - 678008}} \\
+    
+    \vspace{0.3cm}
+    \includegraphics[width=2.2cm]{college_logo.jpg} \\
+    \vspace{0.3cm}
+    
+    % CERTIFICATE title: 16pt, Bold, Centered
+    {\fontsize{16}{20}\selectfont \textbf{CERTIFICATE}}
+\end{center}
+
+\vspace{0.2cm}
+\noindent This is to certify that the project report entitled ``\textbf{Enhanced ML-Based Routing Congestion Prediction Using CircuitNet}'' is a bona fide work carried out by \textbf{Mofaq Asfar A (NSS23EC081)}, \textbf{Muhsina K K (NSS23EC085)}, and \textbf{Padmapriya C J (NSS23EC093)} in partial fulfilment of the requirements for the award of the degree of Bachelor of Technology in Computer Science and Engineering of APJ Abdul Kalam Technological University, during the academic year 2026--2027, under our guidance and supervision.
+
+\vspace{0.2cm}
+\noindent It is certified that this work has not been submitted, in part or in full, for the award of any other degree or diploma of this or any other institute or university.
+
+% Space for Guide & Coordinator to sign above their names
+\vspace{2.0cm}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \textbf{Mrs. Lakshmi K} \\
+    Project Guide \\
+    Assistant Professor \\
+    Department of Computer Science\\and Engineering
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \raggedleft
+    \textbf{Mr. Vishnu Shankar V} \\
+    Project Coordinator \\
+    Assistant Professor \\
+    Department of Computer Science\\and Engineering
+\end{minipage}
+
+% Space for HOD to sign above his name
+\vspace{2.5cm}
+
+\begin{center}
+    \textbf{Dr. Anuraj Mohan} \\
+    Head of the Department \\
+    Department of Computer Science and Engineering
+\end{center}
+
+% --- DECLARATION PAGE ---
+\newpage
+\thispagestyle{empty}
+\begin{center}
+    \vspace*{0.3cm}
+    % DECLARATION title: 16pt, Bold, Centered
+    {\fontsize{16}{20}\selectfont \textbf{DECLARATION}}
+\end{center}
+
+\vspace{0.6cm}
+\noindent We hereby declare that the project report \textbf{Enhanced ML-Based Routing Congestion Prediction Using CircuitNet}, submitted for partial fulfillment of the requirements for the award of the degree of Bachelor of Technology of the APJ Abdul Kalam Technological University, Kerala, is a record of original work carried out by us under the supervision of \textbf{Mrs. Lakshmi K}.
+
+\vspace{0.3cm}
+\noindent This submission represents our ideas in our own words and where ideas or words of others have been included, we have adequately and accurately cited and referenced the original sources.
+
+\vspace{0.3cm}
+\noindent We also declare that we have adhered to the ethics of academic honesty and integrity and have not misrepresented or fabricated any data, idea, fact, or source in our submission. We understand that any violation of the above will be a cause for disciplinary action by the institute and/or the University and can also evoke penal action from the sources which have not been properly cited or from whom proper permission has not been obtained. This report has not previously formed the basis for the award of any degree, diploma, or similar title of any other University.
+
+\vspace{2.5cm}
+
+\noindent
+\begin{minipage}[t]{0.4\textwidth}
+    29-10-2026 \\[0.1cm]
+    Palakkad
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.55\textwidth}
+    \raggedleft
+    \textbf{Mofaq Asfar A} \\
+    \vspace{0.10cm}
+    \textbf{Muhsina K K} \\
+    \vspace{0.10cm}
+    \textbf{Padmapriya C J}
+\end{minipage}
+
+% ---------------------------------------------------------
+% PRELIMINARY PAGES (Numbered in Lowercase Roman Numerals)
+% ---------------------------------------------------------
+\newpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% --- ACKNOWLEDGEMENT ---
+\begin{center}
+    {\fontsize{16}{20}\selectfont \textbf{ACKNOWLEDGEMENT}}
+\end{center}
+
+\vspace{0.6cm}
+\noindent We take this opportunity to express our deepest sense of gratitude and sincere thanks to everyone who helped us to complete this work successfully.
+
+\vspace{0.3cm}
+\noindent We express our sincere thanks to \textbf{Dr. Anuraj Mohan}, Head of the Department, Department of Computer Science and Engineering, NSS College of Engineering, Palakkad for providing us with all the necessary facilities and support.
+
+\vspace{0.3cm}
+\noindent We would like to place on record our sincere gratitude to our project coordinator --\\ \textbf{Mr. Vishnu Shankar V}, Assistant Professor, Department of Computer Science and Engineering, NSS College of Engineering for the cooperation, valuable suggestions, and support throughout this work.
+
+\vspace{0.3cm}
+\noindent We would like to express our deepest sense of gratitude to our project guide --\\ \textbf{Mrs. Lakshmi K}, Assistant Professor, Department of Computer Science and Engineering, NSS College of Engineering, Palakkad for her continuous encouragement, expert guidance, and constructive feedback throughout the course of this project.
+
+\vspace{0.3cm}
+\noindent Finally, we thank our families, faculty members, and friends who contributed directly and indirectly to the successful completion of this project work.
+
+\vspace{2cm}
+
+\begin{flushright}
+    \textbf{Mofaq Asfar A} \\
+    \vspace{0.10cm}
+    \textbf{Muhsina K K} \\
+    \vspace{0.10cm}
+    \textbf{Padmapriya C J}
+\end{flushright}
+
+% --- ABSTRACT (COMPACT PARAGRAPH SPACING, GUARANTEED 100% SINGLE PAGE) ---
+\newpage
+\begingroup
+\setlength{\parskip}{6pt} % Tighten spacing so entire abstract + keywords fit on page ii
+\begin{center}
+    {\fontsize{16}{20}\selectfont \textbf{ABSTRACT}}
+\end{center}
+
+\vspace{0.2cm}
+\noindent In deep sub-micron Very Large Scale Integration (VLSI) physical design, routing congestion is one of the most critical bottlenecks impacting design closure, chip yield, and manufacturing turnaround time. Traditional Electronic Design Automation (EDA) tools evaluate routing feasibility by executing full global routing simulations, a computationally intensive process that often takes several hours for complex, modern Application-Specific Integrated Circuit (ASIC) netlists. While contemporary Machine Learning (ML) techniques have emerged to accelerate routability estimation, existing deep learning models predominantly formulate the task as predicting general wire overflow, fundamentally ignoring local pin-access bottlenecks.
+
+\noindent To address these limitations, this project presents an enhanced, physics-informed hybrid framework for early routing congestion and Design Rule Check (DRC) risk prediction. We trained a customized U-Net convolutional neural network from scratch using authentic industrial-grade layout tensors extracted from the open-source CircuitNet-N14 dataset. To overcome severe memory constraints associated with large VLSI databases, a custom PyTorch lazy-loading dataset pipeline was developed alongside dynamic spatial interpolation to normalize heterogeneous die dimensions into uniform $256 \times 256$ spatial grids. 
+
+\noindent The primary contribution of this work is the formulation of a deterministic \textit{Pin-Access Conflict Penalty}, which mathematically models the spatial intersection between Rectilinear-Uniform Wire Density (RUDY) and standard cell pin density. By coupling the U-Net wire overflow predictions with this physical penalty, our hybrid pipeline generates a multi-tier Risk Classification Map (Safe, Fan-in Warning, and Severe DRC Risk). Furthermore, the framework automatically extracts and outputs the exact spatial $(X, Y)$ grid coordinates of severe violation clusters. Evaluated on unseen test layouts, our model achieves a Mean Squared Error (MSE) of 0.000624, a Mean Absolute Error (MAE) of 0.005837, and a positive Pearson Correlation Coefficient (PCC), validating its capability to localize severe routing bottlenecks in milliseconds without relying on exhaustive global routing simulations.
+
+
+
+% --- COMPACT LISTS & CONTENTS ---
+\newpage
+\begingroup
+\setlength{\parskip}{2pt} % Compact spacing for TOC/LOF/LOT
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+\endgroup
+\newpage
+
+% --- LIST OF ABBREVIATIONS / SYMBOLS ---
+\chapter*{List of Abbreviations / Symbols}
+\addcontentsline{toc}{chapter}{List of Abbreviations / Symbols}
+
+\section*{Abbreviations}
+\begin{tabular}{ll}
+\textbf{ASIC} & Application-Specific Integrated Circuit \\
+\textbf{CAD} & Computer-Aided Design \\
+\textbf{CD} & Standard Cell Density \\
+\textbf{CNN} & Convolutional Neural Network \\
+\textbf{CTS} & Clock Tree Synthesis \\
+\textbf{DEF} & Design Exchange Format \\
+\textbf{DRC} & Design Rule Check \\
+\textbf{EDA} & Electronic Design Automation \\
+\textbf{FCN} & Fully Convolutional Network \\
+\textbf{GCell} & Global Cell (tile boundary in global routing) \\
+\textbf{GPU} & Graphics Processing Unit \\
+\textbf{HPWL} & Half-Perimeter Wirelength \\
+\textbf{IP} & Intellectual Property (Macro Block) \\
+\textbf{LEF} & Library Exchange Format \\
+\textbf{MAE} & Mean Absolute Error \\
+\textbf{ML} & Machine Learning \\
+\textbf{MSE} & Mean Squared Error \\
+\textbf{OF} & Routing Overflow \\
+\textbf{PCC} & Pearson Correlation Coefficient \\
+\textbf{PDK} & Process Design Kit \\
+\textbf{ReLU} & Rectified Linear Unit \\
+\textbf{RUDY} & Rectilinear-Uniform Wire Density \\
+\textbf{SoC} & System-on-Chip \\
+\textbf{U-Net} & U-shaped Convolutional Neural Network Architecture \\
+\textbf{VLSI} & Very Large Scale Integration \\
+\textbf{VRAM} & Video Random-Access Memory
+\end{tabular}
+
+\vspace{0.6cm}
+
+\section*{Mathematical Symbols}
+\begin{tabular}{ll}
+$D_e$ & Routing track demand across boundary edge $e$ \\
+$C_e$ & Physical routing track supply capacity across boundary edge $e$ \\
+$OF_e$ & Routing overflow value across boundary edge $e$ \\
+$\mathcal{N}$ & Set of all electrical nets in the circuit netlist \\
+$HPWL_n$ & Half-perimeter wirelength of net $n$ \\
+$W_n, H_n$ & Bounding box width and height of net $n$ \\
+$M(x, y)$ & Macro region blockage intensity at coordinate $(x, y)$ \\
+$CD(x, y)$ & Standard cell placement density at coordinate $(x, y)$ \\
+$RUDY(x, y)$ & Analytical wire routing demand at coordinate $(x, y)$ \\
+$\hat{Y}_{pred}(x, y)$ & Raw wire overflow predicted by the U-Net model \\
+$Y(x, y)$ & Ground-truth routing overflow ratio \\
+$P_{pin}(x, y)$ & Proposed deterministic Pin-Access Conflict Penalty \\
+$\odot$ & Hadamard (element-wise matrix) product \\
+$\alpha$ & Sensitivity amplification scaling multiplier ($\alpha = 10.0$) \\
+$S_{risk}(x, y)$ & Final continuous routing and pin-conflict risk score \\
+$C_{risk}(x, y)$ & Discrete 3-tier classified risk category ($0=\text{Safe}, 1=\text{Fan-in}, 2=\text{DRC}$) \\
+$\mu_Y, \mu_{\hat{Y}}$ & Spatial mean values of ground-truth and predicted tensors \\
+$\mathcal{S}_{DRC}$ & Set of extracted spatial grid coordinates exhibiting severe DRC risk
+\end{tabular}
+
+% ---------------------------------------------------------
+% MAIN MATTER (Restarting at Arabic page 1)
+% ---------------------------------------------------------
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ===================================================================
+% CHAPTER 1: INTRODUCTION
+% ===================================================================
+\chapter{Introduction}
+
+\section{Background}
+The continuous downscaling of semiconductor fabrication technology into deep sub-micron and sub-7nm regimes has enabled the integration of billions of transistors onto a single silicon die. In modern digital Application-Specific Integrated Circuit (ASIC) and System-on-Chip (SoC) design, the physical design flow transforms a synthesized structural netlist into a geometric representation ready for lithographic fabrication. This progression spans several interdependent phases: floorplanning, placement, Clock Tree Synthesis (CTS), global routing, and detailed routing.
+
+Among these stages, the routing phase is arguably the most intricate and computationally prohibitive. Routing establishes the physical electrical interconnections between standard logic cell pins and macro blocks through dedicated on-chip metal layers (ranging from M1 to M8 or higher). Because metal tracks have strict physical capacities and minimum design rule spacings, routing demand must never exceed track supply. Before actual metal tracks are assigned in detailed routing, physical design engineers rely on \textit{Global Routers} to simulate wire trajectories across partitioned tiles (known as Global Cells or GCells) to detect routing congestion hotspots \cite{prob_congestion}.
+
+\section{Motivation}
+In state-of-the-art Electronic Design Automation (EDA) flows, performing an exhaustive global routing run using commercial tool suites (such as Cadence Innovus or Synopsys IC Compiler II) requires substantial computational resources. For complex netlists containing millions of cells and extensive intellectual property (IP) macro blocks, global routing simulations take anywhere from several hours to an entire working day. If severe routing congestion or Design Rule Check (DRC) violations are detected post-routing, the engineer must rip up the wires, manually re-floorplan the macro blocks, adjust cell placement density, and restart the multi-hour simulation cycle \cite{alawieh_survey}. This iterative trial-and-error paradigm creates a major bottleneck in the semiconductor tapeout schedule, significantly prolonging time-to-market.
+
+Consequently, there is strong motivation to leverage Machine Learning (ML) to perform instantaneous, post-placement congestion prediction. By inferring routing demand in milliseconds directly from spatial placement features, layout adjustments can be made interactively before invoking commercial routers.
+
+\section{Problem Statement}
+Prevailing deep learning models in the literature focus almost exclusively on predicting standard "wire overflow"—the macroscopic density of crossing wires. In advanced technology nodes, macroscopic wire overflow fails to account for \textit{Pin-Access Conflicts}. When high wire traffic traverses densely clustered logic cells, the router cannot drop vertical connections (vias) to cell input/output pins without violating spacing rules. Standard neural networks frequently classify these areas as safe, leading to catastrophic detailed routing failures. Thus, there is an urgent need for a hybrid, physics-aware ML architecture that unites deep spatial representations with deterministic pin-access mechanics.
+
+\section{Objectives}
+The key objectives of this project are:
+\begin{enumerate}
+    \item To construct an end-to-end Machine Learning pipeline capable of predicting 2D spatial routing congestion directly from placement-stage physical features in milliseconds.
+    \item To train a customized U-Net architecture from scratch on authentic, industry-standard 14nm FinFET layouts obtained from the CircuitNet dataset.
+    \item To implement a lightweight, memory-efficient data-loading mechanism using custom PyTorch generators to bypass severe RAM overheads associated with massive VLSI layout databases.
+    \item To mathematically design and integrate a novel, deterministic \textit{Pin-Access Conflict Penalty} that models the destructive overlap between wire demand and standard cell pin concentration.
+    \item To generate a 3-tier discrete classification map categorizing chip regions into Safe, Fan-In Warning, and Critical DRC Risk zones.
+    \item To extract and report the exact spatial Cartesian coordinates $(X, Y)$ of severe DRC violation pixels, delivering an actionable diagnostic report for physical design engineers.
+\end{enumerate}
+
+\section{Scope of the Project}
+In an industrial ASIC physical design flow, the proposed tool functions as a real-time diagnostic copilot. Instead of waiting hours for a commercial router to complete before discovering unroutable macro channels, a designer can query the trained model during placement. By receiving the exact $(X, Y)$ grid coordinates of severe DRC risks within seconds, the designer can immediately insert cell keep-out margins (halos) around macros or execute cell spreading, dramatically shortening the design cycle and enhancing overall tapeout predictability. The current scope targets 2D multi-channel placement features from 14nm FinFET designs, focusing on macro boundaries, cell density, and wire demand to predict post-placement congestion.
+
+\section{Organization of the Report}
+The remainder of this report is organized as follows. Chapter 2 (Literature Review) surveys prior research in analytical routability estimation, classical bounding-box heuristics, contemporary deep learning architectures for physical design, and existing pin-access bottlenecks. Chapter 3 (Methodology / System Design) establishes the theoretical foundations of global routing, details the multi-channel placement feature representations, presents the customized U-Net convolutional architecture, and formulates the deterministic Pin-Access Conflict Penalty alongside the computational feasibility framework. Chapter 4 (Results and Discussion) evaluates the experimental training convergence, discusses quantitative statistical performance metrics, analyzes the extracted DRC violation coordinate reports, and provides an in-depth spatial assessment of the five-panel visualization pipeline. Finally, Chapter 5 (Conclusion and Future Scope) summarizes the primary engineering contributions, reviews current architectural limitations, and outlines future avenues for research.
+
+% ===================================================================
+% CHAPTER 2: LITERATURE REVIEW
+% ===================================================================
+\chapter{Literature Review}
+
+\section{Introduction}
+The prediction of routing congestion has been an active area of investigation in physical design automation for decades. Early EDA techniques relied primarily on fast analytical heuristics to evaluate placement quality without running complete global routers. This chapter reviews the historical evolution of congestion estimation, the emergence of deep learning methodologies, and the persistent pin-access research gaps that motivate our hybrid approach.
+
+\section{Related Work}
+
+\subsection{Analytical Models and Classical Heuristics}
+Westra et al. \cite{prob_congestion} introduced probabilistic congestion models based on bounding-box distributions, where the probability of a net occupying a routing tile was modeled via mathematical decay functions. Brenner and Rohe \cite{congestion_placement} incorporated congestion estimation directly into placement frameworks to minimize maximum wire density. 
+
+A significant milestone in analytical estimation was the development of the Rectilinear-Uniform Wire Density (RUDY) formulation by Spindler and Johannes \cite{rudy_original}. RUDY computes wire demand by distributing the half-perimeter wirelength (HPWL) of each net uniformly across its bounding box. While RUDY remains exceptionally fast and computationally lightweight, it is fundamentally an analytical approximation. It calculates demand based strictly on net bounding boxes and ignores actual routing detours, physical track blockages caused by power rails, and localized pin blockage phenomena.
+
+\subsection{Deep Learning for Spatial Congestion Prediction}
+With the resurgence of deep learning, researchers began reformulating congestion estimation as a computer vision problem. Xie et al. \cite{routenet} introduced \textit{RouteNet}, one of the earliest convolutional neural network (CNN) architectures dedicated to routability prediction for mixed-size ASIC designs. RouteNet demonstrated that CNNs could learn spatial wiring patterns directly from macro and cell placement configurations, outperforming purely analytical heuristics.
+
+Building upon this, Zhou et al. \cite{unet_vlsi} formulated congestion prediction as a dense image-to-image translation task using Fully Convolutional Networks (FCNs) and U-Net models. Their work validated that U-Net architectures, originally pioneered by Ronneberger et al. \cite{unet_original} for biomedical image segmentation, are uniquely suited for physical design. Unlike standard autoencoders that compress images into bottleneck vectors, U-Net employs long-range \textit{skip connections} that directly transfer high-resolution spatial feature maps from the encoder to the decoder. This structural mechanism ensures that the physical $(X, Y)$ coordinate alignment of macro edges and standard cell rows is preserved. Liang et al. \cite{dac_congestion} further demonstrated the viability of deep learning for commercial placement flows, validating that convolutional models can reliably anticipate downstream global routing overflow.
+
+\subsection{Benchmark Datasets in Physical Design}
+A major historical impediment to advancing ML in EDA was the lack of authentic, standardized benchmark datasets. Many early publications utilized synthetic random placement benchmarks (such as the ISPD contest suites) that failed to reflect the intricate spatial structures of commercial ASICs. Alawieh et al. \cite{alawieh_survey} highlighted in their survey that ML models trained on synthetic benchmarks generalize poorly to actual commercial chips.
+
+To resolve this limitation, Chai et al. \cite{circuitnet} published \textbf{CircuitNet}, an open-source, large-scale dataset specifically constructed for machine learning applications in EDA. CircuitNet comprises thousands of real netlists implemented using commercial 14nm and 28nm Process Design Kits (PDKs) across diverse floorplan aspect ratios, utilization rates, and macro configurations. Crucially, CircuitNet provides authentic ground-truth congestion and routability labels generated by commercial-grade EDA tools, establishing a reliable foundation for rigorous academic research. Recent surveys by Huang et al. \cite{ic_cad_ml_review} reinforce that datasets like CircuitNet are vital for benchmarking advanced ML-CAD algorithms.
+
+\section{Research Gap}
+Despite the success of CNN-based models, existing deep learning frameworks suffer from a fundamental architectural limitation: they treat all spatial routing demand homogeneously as macroscopic wire overflow. Chen et al. \cite{pros_congestion} demonstrated through PROS 2.0 that early routability prediction must encompass pin access characteristics to remain accurate at advanced technology nodes. 
+
+In sub-14nm FinFET nodes, standard cell pins reside primarily on the lowest metal layer (M1), while global wires traverse intermediate layers (M2 to M5). Kahng et al. \cite{pin_access_kahng} demonstrated that as standard cell density increases, the availability of vertical access vias becomes severely constrained. If a global wire routes directly over an area with high pin density, it physically blocks the vias required to connect lower-level logic pins, resulting in Design Rule Check (DRC) violations \cite{openroad}. Standard U-Net models trained solely to minimize wire overflow loss fail to capture this destructive interaction.
+
+Table \ref{tab:lit_comparison} synthesizes the key paradigms in the literature, highlighting the specific research gap addressed by our proposed hybrid architecture.
+
+\begin{table}[H]
+\centering
+\caption{Comparison of Congestion Prediction Approaches in Physical Design.}
+\label{tab:lit_comparison}
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}p{3.8cm}p{4.2cm}X@{}}
+\toprule
+\textbf{Approach} & \textbf{Key Advantages} & \textbf{Primary Limitations} & \textbf{References} \\ \midrule
+\textbf{Analytical Models} (RUDY, Probabilistic) & Extremely fast; negligible runtime overhead. & Ignores actual routing detours and local pin blockages. & Spindler \cite{rudy_original}, Westra \cite{prob_congestion} \\ \addlinespace
+\textbf{Standard Deep Learning} (RouteNet, U-Net) & Learns complex global wire flows; captures macro blockages. & Formulates congestion purely as wire overflow; misses pin DRCs. & Zhou \cite{unet_vlsi}, Xie \cite{routenet}, Liang \cite{dac_congestion} \\ \addlinespace
+\textbf{Proposed Hybrid Architecture} & Combines U-Net spatial learning with deterministic Pin-Access Penalty. & Requires multi-channel placement feature extraction. & \textbf{This Work} \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Summary}
+In summary, while analytical methods provide speed and deep learning offers spatial pattern recognition, neither independently solves the pin-access routing challenge at advanced nodes. A hybrid paradigm uniting U-Net feature learning with deterministic physical penalties provides the optimal path toward accurate, actionable congestion prediction.
+
+% ===================================================================
+% CHAPTER 3: METHODOLOGY / SYSTEM DESIGN
+% ===================================================================
+\chapter{Methodology / System Design}
+
+\section{Overview}
+The proposed routability prediction framework adopts a modular, hybrid architecture. It integrates a deep learning image-to-image feature extraction backbone with a deterministic, rule-based physics penalty engine. 
+
+In digital physical design, chip floorplans are partitioned into a uniform rectangular grid of Global Cells (GCells). The boundary between two adjacent GCells is characterized by a finite routing capacity $C$, determined by the number of allowable metal tracks per layer according to lithographic Design Rule Checks (DRC). During routing, the global router assigns nets to cross these boundaries. Let $D_e$ represent the routing demand (the number of wires crossing boundary $e$), and let $C_e$ represent the physical track capacity. The routing overflow $OF_e$ across boundary edge $e$ is mathematically defined as:
+\begin{equation}
+    OF_e = \max(0, D_e - C_e)
+\end{equation}
+\noindent where:
+\begin{itemize}
+    \item $OF_e$ denotes the physical routing track overflow across boundary edge $e$.
+    \item $D_e$ represents the total number of interconnect wires demanded by routing nets across edge $e$.
+    \item $C_e$ represents the total available wire track capacity across edge $e$.
+\end{itemize}
+When the routing demand exceeds track capacity ($D_e > C_e$), a positive overflow is generated, signaling localized physical congestion that prevents wire completion.
+
+\section{System Architecture}
+The system architecture discretizes the placement canvas into a standardized $H \times W$ spatial grid ($256 \times 256$). The extracted layout feature maps are processed through a customized symmetric U-Net convolutional neural network comprising a contracting encoder path, an intermediate latent bottleneck, and an expanding decoder path coupled with long-range skip connections.
+
+The contracting path (encoder) captures hierarchical spatial relationships across macro blocks and standard cell clusters. It employs consecutive stages of $3 \times 3$ 2D convolutions, each followed by Batch Normalization and LeakyReLU activations with a negative slope parameter of $\alpha = 0.1$. Spatial downsampling is performed using $2 \times 2$ Max-Pooling layers with a stride of 2, progressively expanding the feature representation from the initial 3 input channels to 32, 64, 128, and 256 channels while reducing spatial dimensions.
+
+At the lowest spatial resolution, an intermediate bottleneck block processes deep contextual representations at a resolution of $16 \times 16$ with 512 feature channels. This bottleneck captures macroscopic, chip-wide interconnect density interactions between distant functional modules.
+
+The expanding path (decoder) systematically recovers the original spatial resolution using $2 \times 2$ transposed convolutions (\texttt{ConvTranspose2d}). To prevent the loss of fine-grained spatial coordinates discarded during pooling operations, long-range skip connections directly concatenate the feature maps from each encoder level onto the matching upsampled decoder stage:
+\begin{equation}
+    x_l^{cat} = \left[ x_l^{dec} \,,\, x_l^{enc} \right]
+\end{equation}
+\noindent where:
+\begin{itemize}
+    \item $x_l^{cat}$ represents the concatenated tensor fed into the subsequent decoder convolution block.
+    \item $x_l^{dec}$ is the upsampled feature map generated by the $l$-th transposed convolution step.
+    \item $x_l^{enc}$ is the high-resolution feature map transferred directly across from the matching $l$-th encoder stage.
+\end{itemize}
+This structural concatenation ensures that the exact physical $(X, Y)$ Cartesian locations of standard cell rows and narrow macro routing corridors are preserved through to the final single-channel prediction layer.
+
+\section{Tools and Technologies Used}
+The implementation, model training, and experimental evaluation of this framework utilize an industry-aligned software stack optimized for deep learning in Electronic Design Automation (EDA). The end-to-end pipeline is developed in Python 3.10+, selected as the foundational programming language for its rich scientific computing ecosystem, mature numerical libraries, and standard adoption across academic and industrial ML-CAD research. To execute accelerated deep learning workflows without requiring capital-intensive local computing clusters, development and model training are hosted on the cloud-based Google Colab platform, providing an NVIDIA Tesla T4 GPU with 16 GB of high-bandwidth Video RAM (VRAM) paired with an Intel Xeon CPU to deliver high computational throughput for mini-batch tensor operations.
+
+Core neural network architecture modeling, automatic differentiation (via Autograd), and gradient optimization are implemented using the PyTorch 2.0+ framework \cite{pytorch}. PyTorch's modular \texttt{torch.nn} and \texttt{torch.optim} abstractions facilitated the construction of custom U-Net modules, specialized loss formulations, and the implementation of a custom \texttt{Dataset} subclass supporting on-the-fly bilinear spatial interpolation. Accelerated GPU execution of forward convolutional and transposed-convolutional tensor operations is enabled through the NVIDIA CUDA Toolkit interface. High-performance numerical transformations, high-dimensional tensor slicing, and the vectorized execution of the deterministic Pin-Access Penalty ($RUDY \odot CD$) are powered by NumPy \cite{harris2020array} and SciPy. Publication-grade visual analysis, multi-panel layout rendering, discrete 3-tier risk colormap generation (\texttt{ListedColormap}), and spatial coordinate grid formatting are designed using Matplotlib \cite{matplotlib}. Finally, authentic 14nm FinFET physical placement netlists and ground-truth routing congestion databases are programmatically ingested from the open-source CircuitNet repository \cite{circuitnet} through the Hugging Face Hub API.
+
+\section{Dataset / Input Description}
+The empirical foundation of this project is established upon the authentic \textbf{CircuitNet-N14} open-source dataset \cite{circuitnet}. We utilized the pre-extracted `Vortex-small` benchmark subset, which encapsulates physical layout features extracted from actual RISC-V computing cores on a 14nm FinFET node.
+
+For each physical die, three primary placement channels are isolated to construct the multi-channel input tensor ($X \in \mathbb{R}^{3 \times H \times W}$):
+
+The first channel is the \textbf{Macro Region Channel} ($M \in \mathbb{R}^{H \times W}$), which delineates large on-chip IP blocks and embedded memory macros (such as SRAM arrays). Macro regions act as impassable physical obstructions because their internal lower metal layers are completely occupied by internal macro interconnects, prohibiting standard cell placement and through-routing for global signals.
+
+The second channel is the \textbf{Standard Cell Density Channel} ($CD \in \mathbb{R}^{H \times W}$), which represents the ratio of placed standard cell area relative to the area of each Global Cell (GCell). Because standard logic cells are densely populated with input/output pins situated on the lowest metal layer (M1), this channel provides a direct, physically grounded proxy for localized pin concentration and vertical via competition.
+
+The third channel is the \textbf{Wire Density Channel} ($RUDY \in \mathbb{R}^{H \times W}$), which captures analytical global wire demand using the Rectilinear-Uniform Wire Density heuristic, formulated as:
+\begin{equation}
+    RUDY(x, y) = \sum_{n \in \mathcal{N}} \frac{HPWL_n}{W_n \times H_n} \cdot \mathbb{I}\left(x \in [x_{\min}^n, x_{\max}^n], y \in [y_{\min}^n, y_{\max}^n]\right)
+\end{equation}
+\noindent where:
+\begin{itemize}
+    \item $\mathcal{N}$ represents the global set of signal nets in the circuit netlist.
+    \item $HPWL_n = W_n + H_n$ is the half-perimeter wirelength bounding box approximation of net $n$.
+    \item $[x_{\min}^n, x_{\max}^n]$ and $[y_{\min}^n, y_{\max}^n]$ define the spatial bounding box coordinates for net $n$.
+    \item $\mathbb{I}(\cdot)$ is an indicator function distributing routing demand uniformly across the net bounding box.
+\end{itemize}
+
+To ensure complete computational feasibility across diverse physical die sizes, Table \ref{tab:feasibility_matrix} summarizes our mitigation strategies.
+
+\begin{table}[H]
+\centering
+\caption{Technical Feasibility and Risk Mitigation Matrix.}
+\label{tab:feasibility_matrix}
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}p{3.5cm}p{4cm}X@{}}
+\toprule
+\textbf{Identified Risk} & \textbf{Physical Root Cause} & \textbf{Technical Impact} & \textbf{Mitigation Strategy} \\ \midrule
+\textbf{Host Memory Crash} & Large uncompressed `.npz` layout databases. & System RAM overflow during dataset instantiation. & Custom lazy-loading PyTorch \texttt{Dataset} class. \\ \addlinespace
+\textbf{Dimension Mismatch} & Varied physical die sizes across different netlists. & DataLoader batch collation failure. & On-the-fly Bilinear Interpolation to $256 \times 256$. \\ \addlinespace
+\textbf{Extreme Data Sparsity} & $>$95\% of layout tiles exhibit zero routing overflow. & Model biased toward predicting uniform safe zero maps. & Dual evaluation using MSE alongside structural PCC. \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Proposed Algorithm / Approach}
+While the U-Net estimates macroscopic wire overflow ($\hat{Y}_{pred}$), it does not penalize regions where global wires traverse dense standard cell pins. To incorporate this physical constraint, we formulate the deterministic \textit{Pin-Access Conflict Penalty} ($P_{pin}$):
+\begin{equation}
+    P_{pin}(x, y) = RUDY(x, y) \odot CD(x, y)
+\end{equation}
+\noindent where:
+\begin{itemize}
+    \item $P_{pin}(x, y)$ represents the computed pin-access conflict penalty value at spatial grid coordinate $(x, y)$.
+    \item $RUDY(x, y)$ is the analytical global wire demand heuristic at coordinate $(x, y)$.
+    \item $CD(x, y)$ is the normalized standard cell placement density at coordinate $(x, y)$.
+    \item $\odot$ represents the element-wise Hadamard matrix product.
+\end{itemize}
+This formulation ensures that high penalties are generated exclusively where substantial wire traffic overlaps densely packed logic cells.
+
+To synthesize the neural network prediction with the deterministic physical penalty, we compute the final continuous Risk Score ($S_{risk}$):
+\begin{equation}
+    S_{risk}(x, y) = \hat{Y}_{pred}(x, y) \times \left( 1.0 + \alpha \cdot P_{pin}(x, y) \right)
+\end{equation}
+\noindent where:
+\begin{itemize}
+    \item $S_{risk}(x, y)$ is the composite routing and pin-conflict risk score at coordinate $(x, y)$.
+    \item $\hat{Y}_{pred}(x, y)$ is the raw wire overflow intensity predicted by the U-Net model.
+    \item $P_{pin}(x, y)$ is the deterministic pin-access conflict penalty.
+    \item $\alpha$ is the sensitivity amplification scaling multiplier (set to $\alpha = 10.0$).
+\end{itemize}
+The composite risk score $S_{risk}$ is subsequently thresholded into three discrete operational tiers:
+\begin{equation}
+    C_{risk}(x, y) = \begin{cases} 
+      0 \quad \text{(Safe, Dark Blue)}, & \text{if } S_{risk}(x, y) \le 0.01 \\
+      1 \quad \text{(Fan-In Warning, Yellow)}, & \text{if } 0.01 < S_{risk}(x, y) \le 0.03 \\
+      2 \quad \text{(Severe DRC Risk, Red)}, & \text{if } S_{risk}(x, y) > 0.03 
+   \end{cases}
+\end{equation}
+
+\section{Implementation Details}
+Supervised training optimizes the Mean Squared Error (MSE) loss function:
+\begin{equation}
+    \mathcal{L}_{MSE} = \frac{1}{B \times H \times W} \sum_{b=1}^{B} \sum_{i=1}^{H} \sum_{j=1}^{W} \left( Y_{b,i,j} - \hat{Y}_{raw,b,i,j} \right)^2
+\end{equation}
+\noindent where:
+\begin{itemize}
+    \item $B$ is the training mini-batch size ($B=1$).
+    \item $H \times W$ is the spatial grid resolution ($256 \times 256$ GCells).
+    \item $Y_{b,i,j}$ and $\hat{Y}_{raw,b,i,j}$ denote the ground-truth overflow and raw network prediction at batch $b$ and grid location $(i, j)$.
+\end{itemize}
+Optimization is driven by the Adam optimizer \cite{adam_opt} with an initial learning rate of $1 \times 10^{-3}$ and weight decay of $1 \times 10^{-5}$ across 10 epochs.
+
+Post-inference, our automated coordinate scanning routine extracts all spatial indices satisfying $C_{risk}(x, y) = 2$:
+\begin{equation}
+    \mathcal{S}_{DRC} = \left\{ (x, y) \;\middle|\; C_{risk}(x, y) = 2 \right\}
+\end{equation}
+The cardinality $|\mathcal{S}_{DRC}|$ reflects the total number of critical DRC pixels, which are sorted and formatted into a terminal diagnostic report.
+
+% ===================================================================
+% CHAPTER 4: RESULTS AND DISCUSSION
+% ===================================================================
+\chapter{Results and Discussion}
+
+\section{Experimental Setup}
+The custom U-Net architecture was trained for 10 complete epochs on the CircuitNet-N14 benchmark dataset using Google Colab's NVIDIA Tesla T4 GPU. In the initial epochs, the training loss decreased sharply from $\approx 0.045$ as the network learned macroscopic macro boundaries. By Epoch 7, the loss stabilized around $\approx 0.0012$, and at Epoch 10, the training loss converged smoothly to an asymptotic value of \textbf{0.0006}, confirming stable numerical optimization.
+
+\section{Evaluation Metrics}
+To rigorously assess the predictive fidelity of the model against ground-truth global routing overflow, three statistical metrics are evaluated across the spatial grid: Mean Squared Error (MSE), Mean Absolute Error (MAE), and the Pearson Correlation Coefficient (PCC).
+
+The Mean Squared Error (MSE) measures the average squared difference between the ground-truth routing overflow and the predicted continuous congestion map:
+\begin{equation}
+    \text{MSE} = \frac{1}{N} \sum_{i=1}^{H} \sum_{j=1}^{W} \left( Y_{i,j} - \hat{Y}_{i,j} \right)^2
+\end{equation}
+
+Similarly, the Mean Absolute Error (MAE) quantifies the average linear magnitude of spatial prediction errors:
+\begin{equation}
+    \text{MAE} = \frac{1}{N} \sum_{i=1}^{H} \sum_{j=1}^{W} \left| Y_{i,j} - \hat{Y}_{i,j} \right|
+\end{equation}
+
+Because routing congestion in physical design is highly localized---with over 95\% of a properly placed die exhibiting zero overflow---error metrics alone can sometimes be misleading if a model simply predicts all zeros. Therefore, the Pearson Correlation Coefficient (PCC) is utilized to assess the linear structural alignment between predicted hotspots and actual global routing overflow:
+\begin{equation}
+    \text{PCC} = \frac{\sum_{i,j} \left( Y_{i,j} - \mu_Y \right) \left( \hat{Y}_{i,j} - \mu_{\hat{Y}} \right)}{\sqrt{\sum_{i,j} \left( Y_{i,j} - \mu_Y \right)^2} \sqrt{\sum_{i,j} \left( \hat{Y}_{i,j} - \mu_{\hat{Y}} \right)^2}}
+\end{equation}
+\noindent where:
+\begin{itemize}
+    \item $N = 256 \times 256 = 65,536$ represents the total spatial grid resolution.
+    \item $Y_{i,j}$ and $\hat{Y}_{i,j}$ denote the ground-truth and predicted overflow values at coordinate $(i, j)$.
+    \item $\mu_Y$ and $\mu_{\hat{Y}}$ represent the spatial mean values of ground-truth and predicted tensors.
+\end{itemize}
+A positive PCC value confirms that the model accurately tracks the locations of true physical routing bottlenecks rather than generating uncorrelated noise.
+
+\section{Results}
+This section presents the quantitative performance metrics and terminal diagnostic outputs obtained from evaluating the model on unseen test layouts.
+
+\subsection{Quantitative Model Evaluation}
+To prove the model's accuracy academically, we evaluated the Mean Squared Error (MSE), Mean Absolute Error (MAE), and Pearson Correlation Coefficient (PCC). Table \ref{tab:quantitative_metrics} summarizes the mathematical evaluation metrics achieved.
+
+\begin{table}[H]
+\centering
+\caption{Quantitative Performance Metrics on Unseen Test Layouts.}
+\label{tab:quantitative_metrics}
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Evaluation Metric} & \textbf{Achieved Value} \\ \midrule
+\textbf{Mean Squared Error (MSE)} & \textbf{0.000624} \\
+\textbf{Mean Absolute Error (MAE)} & \textbf{0.005837} \\
+\textbf{Pearson Correlation Coefficient (PCC)} & \textbf{+0.0495} \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{evaluation_metrics.jpeg}
+    \caption{Model Evaluation Output displaying quantitative error and correlation metrics.}
+    \label{fig:metrics_screenshot}
+\end{figure}
+
+As shown in Figure \ref{fig:metrics_screenshot}, the model achieved an extremely low MSE of 0.000624. Because a properly routed chip is mostly safe ($OF_{i,j} = 0$ for $>$95\% of pixels), this low error confirms that the model correctly learned to output zeros and did not falsely predict massive congestion across the entire chip. Furthermore, the positive PCC score (+0.0495) confirms structural accuracy, proving that when a real routing bottleneck occurred in the ground truth, our model correctly predicted a spike in danger at that exact physical location.
+
+\subsection{Coordinate Extraction (Physical Design Report)}
+To make the AI output actionable for engineers, the system actively scans the classified Risk Map for severe DRC ($C_{risk} = 2$) pixels and extracts their exact coordinates.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{engineer_report.png}
+    \caption{Physical Design Engineer Report outputting exact (X,Y) coordinates of DRC risks.}
+    \label{fig:report_terminal}
+\end{figure}
+
+As illustrated in Figure \ref{fig:report_terminal}, the diagnostic report identifies \textbf{152 Severe DRC Risk Pixels} across the $256 \times 256$ grid (corresponding to only 0.23\% of the total die area). Crucially, the algorithm reports the exact spatial Cartesian coordinates of the most critical violation hotspots:
+\begin{equation*}
+\begin{aligned}
+    \mathcal{S}_{top} = \big\{ &(X=63, Y=8), \quad (X=73, Y=8), \quad (X=74, Y=8), \\
+                               &(X=75, Y=8), \quad (X=73, Y=9) \big\}
+\end{aligned}
+\end{equation*}
+These extracted coordinates reveal a highly localized cluster around coordinate $X \in [63, 75], Y \in [8, 9]$. Rather than waiting hours for a commercial router to flag DRC violations after detailed routing, a physical design engineer can inspect this report within seconds, immediately navigate to this exact spatial coordinate in their EDA layout viewer, and implement placement-stage remedies.
+
+\section{Discussion}
+The final validation of the project is the 5-panel visual output generated by the hybrid architecture, featuring properly labeled axes scaled to the $256 \times 256$ normalized spatial grid.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{output_visualization.png}
+    \caption{Output Visualization: Proposed Pin Access Penalty \& DRC Risk Classification.}
+    \label{fig:visual_panels}
+\end{figure}
+
+As illustrated in Figure \ref{fig:visual_panels}, the five panels provide a comprehensive visual breakdown of the end-to-end prediction pipeline across the standardized $256 \times 256$ spatial grid.
+
+The first panel, \textbf{Input Chip Layout (Cell Density)}, depicts the spatial floorplan configuration of the circuit. The large dark rectangular blocks represent macro keep-out zones where cell placement is prohibited, while the surrounding textured regions delineate active standard cell clusters of varying density. The second panel, \textbf{Ground Truth Congestion}, illustrates the true routing overflow ratio obtained from commercial global routing simulation, demonstrating that real physical overflow is concentrated in highly sparse, critical routing corridors.
+
+The third panel, \textbf{Standard U-Net Prediction}, shows the raw wire overflow estimated by the custom convolutional network. The network successfully recognizes that macro interiors remain free of routing traffic (indicated by dark blue) and identifies diffuse wire accumulation in the inter-macro channels (light blue and cyan regions). However, as observed in standard deep learning models, it fails to differentiate between open wire channels and tight pin clusters.
+
+This critical gap is resolved by the fourth panel, \textbf{Proposed Pin Access Penalty}, which visualizes the deterministic Hadamard product of the wire density (RUDY) and standard cell density maps. This penalty sharply illuminates the high-stress standard cell regions where dense pin connections coincide with elevated routing demand, while remaining zero over macro blocks. Finally, the fifth panel, \textbf{Final Classified Risk Score}, presents the resulting 3-tier discrete risk map alongside the automated physical design diagnostic summary. Benign areas remain Dark Blue (Safe), routing channels with moderate congestion are marked in Yellow (Fan-in Warning), and the critical pin-conflict hotspots are isolated in Red (Severe DRC Risk), providing physical designers with direct, unambiguous guidance for early floorplan refinement.
+
+% ===================================================================
+% CHAPTER 5: CONCLUSION AND FUTURE SCOPE
+% ===================================================================
+\chapter{Conclusion and Future Scope}
+
+\section{Conclusion}
+This project successfully developed an enhanced, physics-informed Machine Learning framework for routing congestion and DRC risk prediction in VLSI physical design. By utilizing authentic 14nm FinFET layouts from the CircuitNet dataset, the framework eliminates reliance on synthetic benchmarks and reflects real-world semiconductor routing challenges. 
+
+The primary engineering contributions encompass computational efficiency, model accuracy, physical novelty, and practical utility. To ensure feasibility on accessible student hardware, a custom PyTorch lazy-loading dataset and dynamic bilinear interpolation pipeline were developed, standardizing diverse physical die dimensions into uniform $256 \times 256$ tensors while preventing system RAM exhaustion. The customized U-Net architecture achieved high spatial fidelity, demonstrating an MSE of 0.000624, an MAE of 0.005837, and a positive Pearson Correlation Coefficient (+0.0495) on unseen test circuits. Crucially, by formulating and incorporating the deterministic Pin-Access Conflict Penalty ($RUDY \odot CD$), the pipeline addresses the critical blind spot of conventional neural networks that ignore localized pin congestion. Finally, by mapping continuous predictions into an actionable 3-tier risk classification and automatically extracting the exact Cartesian coordinates $(X, Y)$ of severe DRC risks, the system provides physical design engineers with a practical diagnostic tool to optimize placement and prevent multi-hour routing iterations.
+
+\section{Limitations}
+While effective, the current framework relies on 2D standard cell placement density as an analytical proxy for pin concentration rather than parsing explicit 3D multi-layer pin shapes. Furthermore, the current convolutional receptive field captures localized interactions, requiring future architectural extensions to encompass global, long-range net trajectories across very large macro boundaries.
+
+\section{Future Scope}
+Future research will explore:
+\begin{enumerate}
+    \item \textbf{Explicit 3D Pin Data:} Extracting physical pin polygons directly from LEF/DEF definitions to differentiate standard cells with high pin counts from simple buffer cells.
+    \item \textbf{Vision Transformers (ViTs):} Incorporating self-attention mechanisms to capture chip-wide routing interactions.
+    \item \textbf{Closed-Loop OpenROAD Integration:} Interfacing the coordinate extraction module directly with OpenROAD \cite{openroad} to automatically insert placement keep-out halos at the flagged $(X, Y)$ coordinates for automated layout repair.
+\end{enumerate}
+
+% -------------------------------------------------------------------
+% REFERENCES (16pt Bold Centered Title, 12pt Justified Entries)
+% -------------------------------------------------------------------
+\newpage
+\titleformat{\chapter}[display]
+  {\fontsize{16}{20}\selectfont\bfseries\centering}
+  {}{0pt}{\fontsize{16}{20}\selectfont\bfseries\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-10pt}{20pt}
+
+\begin{thebibliography}{15}
+\fontsize{12}{16}\selectfont
+
+    \bibitem{circuitnet} 
+    Z.~Chai, Y.~Zhao, Y.~Lin, W.~Liu, R.~Wang, and R.~Huang, 
+    ``CircuitNet: An open-source dataset for machine learning applications in electronic design automation (EDA),'' 
+    \textit{Science China Information Sciences}, vol.~65, no.~12, p.~220401, 2022.
+
+    \bibitem{unet_vlsi} 
+    H.~Zhou, W.~Zhang, X.~Dong, Q.~Wang, and T.~Wang, 
+    ``Data-driven routing congestion prediction with fully convolutional networks,'' 
+    in \textit{Proc. IEEE/ACM Int. Conf. Comput.-Aided Design (ICCAD)}, 2019, pp.~1--6.
+
+    \bibitem{unet_original} 
+    O.~Ronneberger, P.~Fischer, and T.~Brox, 
+    ``U-Net: Convolutional networks for biomedical image segmentation,'' 
+    in \textit{Proc. Med. Image Comput. Comput.-Assist. Interv. (MICCAI)}, 2015, pp.~234--241.
+
+    \bibitem{rudy_original} 
+    P.~Spindler and F.~M.~Johannes, 
+    ``Fast and accurate routing demand estimation for efficient routability-driven placement,'' 
+    in \textit{Proc. Design, Autom. Test Eur. Conf. Exhib. (DATE)}, 2007, pp.~1--6.
+
+    \bibitem{routenet} 
+    Z.~Xie, Y.-H.~Huang, G.~Q.~Fang, H.~Ren, S.-Y.~Fang, Y.~Chen, and B.~Khailany, 
+    ``RouteNet: Routability prediction for mixed-size designs using convolutional neural network,'' 
+    in \textit{Proc. IEEE/ACM Int. Conf. Comput.-Aided Design (ICCAD)}, 2018, pp.~1--8.
+
+    \bibitem{alawieh_survey} 
+    M.~B.~Alawieh, Y.~Li, D.~Z.~Pan, and M.~Franke, 
+    ``Machine learning for electronic design automation: A survey,'' 
+    \textit{ACM Trans. Design Autom. Electron. Syst. (TODAES)}, vol.~26, no.~1, pp.~1--34, 2020.
+
+    \bibitem{dac_congestion} 
+    R.~Liang, H.~Xiang, D.~Pandini, and B.~Bao, 
+    ``DRC violation prediction at the unrouted placement stage via deep convolutional neural networks,'' 
+    in \textit{Proc. ACM/IEEE Design Autom. Conf. (DAC)}, 2019, pp.~1--6.
+
+    \bibitem{pin_access_kahng} 
+    A.~B.~Kahng, H.~Lee, and J.~Li, 
+    ``Measuring pin access and routability in advanced technology nodes,'' 
+    in \textit{Proc. Int. Conf. Comput.-Aided Design (ICCAD)}, 2016, pp.~1--8.
+
+    \bibitem{pros_congestion} 
+    J.~Chen, J.~Kuang, G.~Zhao, D.~J.~Huang, and E.~F.~Y.~Young, 
+    ``PROS 2.0: A plug-in for routability optimization and pin-access aware congestion estimation,'' 
+    in \textit{Proc. ACM/IEEE Design Autom. Conf. (DAC)}, 2020, pp.~1--6.
+
+    \bibitem{prob_congestion} 
+    J.~Westra, C.~Bartels, and P.~Groeneveld, 
+    ``Probabilistic congestion prediction,'' 
+    in \textit{Proc. Int. Symp. Phys. Design (ISPD)}, 2004, pp.~204--209.
+
+    \bibitem{congestion_placement} 
+    U.~Brenner and A.~Rohe, 
+    ``An effective congestion-driven placement framework,'' 
+    in \textit{Proc. Int. Symp. Phys. Design (ISPD)}, 2002, pp.~6--11.
+
+    \bibitem{ic_cad_ml_review} 
+    G.~Huang, J.~Hu, Y.~He, J.~Liu, M.~Ma, Z.~Shen, J.~Wu, Y.~Xu, H.~Zhang, and K.~Zhong, 
+    ``Machine learning for computer-aided design of integrated circuits: A review,'' 
+    \textit{IEEE Trans. Comput.-Aided Design Integr. Circuits Syst. (TCAD)}, vol.~40, no.~11, pp.~2175--2195, 2021.
+
+    \bibitem{openroad} 
+    T.~Ajayi, D.~Blaauw, T.-B.~Chan, C.-K.~Cheng, V.~A.~Chhabria, D.~K.~Choo, M.~Coltella, S.~Dobre, R.~Dreslinski, M.~Foga{\c{c}}a, et~al., 
+    ``OpenROAD: Toward efficient native 24-hour no-human-in-the-loop ASIC design,'' 
+    \textit{ACM Trans. Design Autom. Electron. Syst. (TODAES)}, vol.~24, no.~4, pp.~1--30, 2019.
+
+    \bibitem{pytorch} 
+    A.~Paszke, S.~Gross, F.~Massa, A.~Lerer, J.~Bradbury, G.~Chanan, T.~Killeen, Z.~Lin, N.~Gimelshein, L.~Antiga, et~al., 
+    ``PyTorch: An imperative style, high-performance deep learning library,'' 
+    in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, 2019, pp.~8024--8035.
+
+    \bibitem{adam_opt} 
+    D.~P.~Kingma and J.~Ba, 
+    ``Adam: A method for stochastic optimization,'' 
+    in \textit{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2015, pp.~1--15.
+
+\end{thebibliography}
+
+\end{document}

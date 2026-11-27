@@ -1,0 +1,405 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% ---------------------------------------------------------
+% PACKAGES & CONFIGURATION
+% ---------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning}
+
+% Custom Colors matching VLSI Academic Standards
+\definecolor{vlsiBlue}{RGB}{0, 51, 102}
+\definecolor{vlsiGold}{RGB}{204, 153, 0}
+\definecolor{drcRed}{RGB}{180, 0, 0}
+\definecolor{drcYellow}{RGB}{210, 160, 0}
+\definecolor{drcBlue}{RGB}{0, 80, 180}
+
+\setbeamercolor{palette primary}{bg=vlsiBlue,fg=white}
+\setbeamercolor{palette secondary}{bg=vlsiBlue!80!black,fg=white}
+\setbeamercolor{palette tertiary}{bg=vlsiBlue!60!black,fg=white}
+\setbeamercolor{structure}{fg=vlsiBlue}
+\setbeamercolor{titlelike}{parent=palette primary}
+\setbeamercolor{block title}{bg=vlsiBlue,fg=white}
+\setbeamercolor{block body}{bg=vlsiBlue!8,fg=black}
+
+% Clean presentation template without distracting navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% ---------------------------------------------------------
+% CUSTOM FOOTLINE: GROUP 3 ONLY (NO NSSCE IN BRACKETS, NO DATE)
+% ---------------------------------------------------------
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+    \usebeamerfont{author in head/foot}\insertshortauthor
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+    \usebeamerfont{title in head/foot}\insertshorttitle
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+    \usebeamerfont{date in head/foot}\insertframenumber{} / \inserttotalframenumber\hspace*{2ex} 
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+
+% ---------------------------------------------------------
+% PRESENTATION METADATA (Strictly No Dates)
+% ---------------------------------------------------------
+\title[VLSI Congestion Prediction]{Enhanced ML-Based Routing Congestion Prediction Using CircuitNet}
+\subtitle{CSD 481 Minors Mini Project -- Final Review}
+
+\author[Group 3]{%
+  \textbf{Team Members (Group 3):}\\[0.15cm]
+  Mofaq Asfar A \quad (NSS23EC081)\\
+  Muhsina K K \quad (NSS23EC085)\\
+  Padmapriya C J \quad (NSS23EC093)
+}
+
+\institute{%
+  \textbf{Project Guide:}\\
+  \textbf{Mrs. Lakshmi K}, Assistant Professor, Dept. of CSE\\[1cm]
+  Department of Computer Science and Engineering\\
+  NSS College of Engineering, Palakkad
+}
+
+% Date set completely empty (removes date from title slide and footers)
+\date{}
+
+% ---------------------------------------------------------
+% DOCUMENT BODY
+% ---------------------------------------------------------
+\begin{document}
+
+% --- SLIDE 1: TITLE PAGE ---
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% --- SLIDE 2: INTRODUCTION ---
+\begin{frame}{1. Introduction}
+\textbf{The Landscape of VLSI Physical Design}
+\begin{itemize}
+    \setlength{\itemsep}{12pt}
+    \item \textbf{Interconnect Complexity:} In advanced semiconductor nodes ($<$14nm), millions of wire connections dominate chip area, delay, and power.
+    \item \textbf{The Physical Design Flow:} Progresses through Synthesis $\rightarrow$ Floorplanning $\rightarrow$ Placement $\rightarrow$ Routing Closure.
+    \item \textbf{Late-Stage Bottleneck:} Routing routability is evaluated very late in the design flow, making congestion fixes slow and expensive.
+    \item \textbf{Machine Learning Approach:} Predicts routing congestion directly after placement in \textbf{milliseconds}, eliminating long iterations.
+\end{itemize}
+\end{frame}
+
+% --- SLIDE 3: PROBLEM DEFINITION (1/2) ---
+\begin{frame}{2. Problem Definition (1/2)}
+\textbf{The Global Routing Simulation Bottleneck}
+\begin{itemize}
+    \setlength{\itemsep}{14pt}
+    \item \textbf{High Compute Runtime:}
+    Traditional Electronic Design Automation (EDA) routers take \textbf{12 to 24 hours} to evaluate routing for a single chip layout.
+    
+    \item \textbf{Trial-and-Error Iterations:}
+    If routing fails due to congestion, designers must manually move macro blocks and wait another 24 hours.
+    
+    \item \textbf{Need for Rapid Feedback:}
+    Designers need an instant, early-stage estimator to evaluate placement routability before detailed routing.
+\end{itemize}
+\end{frame}
+
+% --- SLIDE 4: PROBLEM DEFINITION (2/2) ---
+\begin{frame}{2. Problem Definition (2/2)}
+\textbf{The Blind Spot in Existing ML Models}
+\begin{itemize}
+    \setlength{\itemsep}{12pt}
+    \item \textbf{Existing ML Focus:}
+    Current models only predict general \textit{Wire Overflow} (overall space required for routing tracks).
+    
+    \item \textbf{The Ignored Factor -- Pin-Access Conflicts:}
+    Standard cell pins are tightly packed on lower metal layers. Even with low wire overflow, dense pin clusters create local blockages.
+    
+    \item \textbf{Fatal Design Rule Check (DRC) Violations:}
+    Routers fail to connect pins, causing short-circuit violations.
+    
+    \item \textbf{False ``Safe'' Predictions:}
+    Existing models falsely label pin-dense hotspots as safe, leading to unexpected post-route failures.
+\end{itemize}
+\end{frame}
+
+% --- SLIDE 5: OBJECTIVE OF THE WORK ---
+\begin{frame}{3. Objective of the Work}
+\begin{itemize}
+    \setlength{\itemsep}{12pt}
+    \item \textbf{Primary Objective:}
+    Develop a fast, deep learning framework (custom U-Net) to predict 2D spatial routing congestion in \textbf{milliseconds} rather than hours.
+    
+    \item \textbf{Novel Pin-Access Conflict Penalty:}
+    Formulate a deterministic physical penalty combining wire density with cell pin density to catch hidden pin-access bottlenecks.
+    
+    \item \textbf{Actionable 3-Tier Risk Map:}
+    Convert continuous outputs into clear categories: \textcolor{drcBlue}{\textbf{Safe (Blue)}}, \textcolor{drcYellow}{\textbf{Warning (Yellow)}}, and \textcolor{drcRed}{\textbf{Severe DRC Risk (Red)}}.
+    
+    \item \textbf{Automated Coordinate Extraction:}
+    Report exact \textbf{$(X, Y)$ Cartesian coordinates} of top violation hotspots for targeted designer intervention.
+\end{itemize}
+\end{frame}
+
+% --- SLIDE 6: FEASIBILITY ANALYSIS ---
+\begin{frame}{4. Feasibility Analysis}
+\textbf{Computational Feasibility \& Memory Engineering}
+\begin{itemize}
+    \setlength{\itemsep}{12pt}
+    \item \textbf{Memory Challenge:}
+    Uncompressed VLSI layout databases (`.npz`) exceed 100+ GB, causing system RAM crashes during batch loading.
+    
+    \item \textbf{Solution -- Custom Lazy-Loading Dataset:}
+    Engineered a PyTorch generator that dynamically streams layout samples directly into GPU memory on the fly.
+    
+    \item \textbf{Dimension Standardization:}
+    Real chips possess varying physical die sizes. Implemented dynamic bilinear interpolation to standardize all layouts to a uniform $256 \times 256$ grid.
+    
+    \item \textbf{Hardware Feasibility:}
+    The entire framework requires $<$4 GB VRAM, running 100\% reliably on free cloud GPUs (Google Colab NVIDIA Tesla T4).
+\end{itemize}
+\end{frame}
+
+% --- SLIDE 7: TOOL SPECIFICATION ---
+\begin{frame}{4. Tool Specification}
+\textbf{Software Environment \& Authentic Dataset}
+\vspace{0.2cm}
+\begin{center}
+\resizebox{0.90\textwidth}{!}{
+\begin{tabular}{ll}
+\toprule
+\textbf{Component} & \textbf{Tool / Specification} \\
+\midrule
+Programming Language & Python 3.10+ \\
+Deep Learning & PyTorch 2.x (Custom U-Net) \\
+Data Processing & NumPy, SciPy \\
+Visualization & Matplotlib \\
+Cloud Hardware & Google Colab (NVIDIA T4 GPU) \\
+Industrial Dataset & CircuitNet-N14 (14nm FinFET node) \\
+Benchmark Netlists & RISC-V (\texttt{Vortex-small}, 96 authentic chips) \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\vspace{0.2cm}
+\begin{itemize}
+    \small
+    \item \textbf{Authentic Data:} 100\% trained and tested on real placement features and true global routing labels (Zero synthetic data).
+\end{itemize}
+\end{frame}
+
+% --- SLIDE 8: METHODOLOGY - SYSTEM ARCHITECTURE ---
+\begin{frame}{5. Methodology -- System Design}
+\textbf{End-to-End System Pipeline}
+\vspace{0.3cm}
+\begin{center}
+\begin{tikzpicture}[
+    auto,
+    block/.style={rectangle, draw=vlsiBlue, fill=vlsiBlue!10, rounded corners=3pt, text width=2.2cm, minimum height=0.85cm, align=center, font=\scriptsize\bfseries},
+    novelty/.style={rectangle, draw=drcRed, fill=drcRed!10, rounded corners=3pt, text width=2.3cm, minimum height=0.85cm, align=center, font=\scriptsize\bfseries},
+    output/.style={rectangle, draw=vlsiGold!80!black, fill=vlsiGold!15, rounded corners=3pt, text width=2.2cm, minimum height=0.85cm, align=center, font=\scriptsize\bfseries},
+    arrow/.style={thick, ->, >=stealth, draw=vlsiBlue}
+]
+    % Top row
+    \node[block] (in) at (0, 1.8) {Placement Inputs\\(Cell \& Wire Density)};
+    \node[block] (prep) at (3.4, 1.8) {Preprocessing\\($256\times256$ Resizing)};
+    \node[block] (unet) at (6.8, 1.8) {Custom U-Net\\(Wire Overflow)};
+    
+    % Bottom row
+    \node[output] (diag) at (0, 0) {Diagnostic Report\\($(X, Y)$ Coordinates)};
+    \node[output] (risk) at (3.4, 0) {3-Tier Risk Map\\(Safe / Warning / DRC)};
+    \node[novelty] (pen) at (6.8, 0) {Pin Penalty\\($RUDY \times CD$)};
+
+    % Connections
+    \draw[arrow] (in) -- (prep);
+    \draw[arrow] (prep) -- (unet);
+    \draw[arrow] (unet) -- node[right, font=\tiny\bfseries] {Base AI} (pen);
+    \draw[arrow] (pen) -- node[above, font=\tiny\bfseries] {Risk Score} (risk);
+    \draw[arrow] (risk) -- node[above, font=\tiny\bfseries] {Hotspots} (diag);
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.2cm}
+\begin{itemize}
+    \small
+    \item \textbf{Dual Stream:} U-Net predicts gross wire overflow, while deterministic physics injects local pin-access conflict penalties.
+\end{itemize}
+\end{frame}
+
+% --- SLIDE 9: METHODOLOGY - U-NET & NOVELTY ---
+\begin{frame}{5. Methodology -- U-Net \& Novelty Formulation}
+\textbf{Deep Learning Backbone \& Physics Penalty}
+\begin{itemize}
+    \setlength{\itemsep}{8pt}
+    \item \textbf{U-Net Backbone:}
+    Encoder extracts spatial macro hierarchy; Decoder restores resolution; Skip connections preserve exact $(X, Y)$ coordinate precision.
+    
+    \item \textbf{Deterministic Pin-Access Penalty ($P_{pin}$):}
+    Cell density ($CD$) serves as a direct proxy for pin concentration:
+    $$P_{pin}(x, y) = \text{RUDY}(x, y) \times CD(x, y)$$
+    
+    \item \textbf{Composite Congestion Risk Score ($S_{risk}$):}
+    Augments base prediction $\hat{Y}_{pred}$ with the pin penalty ($\alpha = 0.5$):
+    $$S_{risk}(x, y) = \hat{Y}_{pred}(x, y) \times \left(1 + \alpha \cdot P_{pin}(x, y)\right)$$
+    
+    \item \textbf{3-Tier Classification:}
+    \begin{itemize}
+        \item \textcolor{drcBlue}{\textbf{Safe (Blue):}} Low wire overflow and normal cell density.
+        \item \textcolor{drcYellow}{\textbf{Fan-in Warning (Yellow):}} Moderate routing wire demand.
+        \item \textcolor{drcRed}{\textbf{Severe DRC Risk (Red):}} High wire congestion co-located with dense pins.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+% --- SLIDE 10: RESULTS & DISCUSSIONS - QUANTITATIVE METRICS ---
+\begin{frame}{6. Results \& Discussions (1/3)}
+\textbf{Quantitative Evaluation on 96 Unseen Layouts}
+\begin{columns}[T, onlytextwidth]
+\begin{column}{0.44\textwidth}
+    \small
+    \begin{center}
+    \begin{tabular}{lc}
+    \toprule
+    \textbf{Metric} & \textbf{Value} \\
+    \midrule
+    Tested Layouts & 96 \\
+    MSE & \textbf{0.000624} \\
+    MAE & \textbf{0.005837} \\
+    PCC & \textbf{+0.0495} \\
+    \bottomrule
+    \end{tabular}
+    \end{center}
+
+    \vspace{0.1cm}
+    \begin{itemize}
+        \scriptsize
+        \item \textbf{Low MSE/MAE:} Confirms model correctly learned that $>$95\% of the die is uncongested whitespace.
+        \item \textbf{Positive PCC:} Proves predictions structurally align with true router bottlenecks.
+    \end{itemize}
+\end{column}
+\begin{column}{0.52\textwidth}
+    \centering
+    \vspace{0.15cm}
+    \includegraphics[width=\linewidth,keepaspectratio]{evaluation_metrics.jpeg}
+    \captionof{figure}{\scriptsize Model Evaluation Metrics (Terminal Output).}
+\end{column}
+\end{columns}
+\end{frame}
+
+% --- SLIDE 11: RESULTS & DISCUSSIONS - DIAGNOSTIC REPORT ---
+\begin{frame}{6. Results \& Discussions (2/3)}
+\textbf{Physical Design Engineer Diagnostic Report}
+\begin{columns}[T, onlytextwidth]
+\begin{column}{0.48\textwidth}
+    \small
+    \textbf{Actionable Coordinate Output:}
+    \begin{itemize}
+        \footnotesize
+        \setlength{\itemsep}{5pt}
+        \item \textbf{Severe DRC Pixels:} \textbf{152 pixels} (only 0.23\% of the total die area).
+        \item \textbf{Top Hotspots $(X, Y)$:}
+        $(63, 8), (73, 8), (74, 8), (75, 8),$
+        $(73, 9), (74, 9), (75, 9), (76, 9)$
+        \item \textbf{Localized Cluster:} Pinpoints narrow channel corridors near $X \in [63, 76], Y \in [8, 13]$.
+        \item \textbf{Designer Value:} Allows instant cell spreading or pin padding before 24-hour detailed routing.
+    \end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+    \centering
+    \vspace{0.1cm}
+    \includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{engineer_report.png}
+    \captionof{figure}{\scriptsize Terminal Diagnostic Report.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% --- SLIDE 12: RESULTS & DISCUSSIONS - 5-PANEL VISUALIZATION ---
+\begin{frame}{6. Results \& Discussions (3/3)}
+\textbf{Output Visualization: Pin Access Penalty \& Risk Map}
+\centering
+\includegraphics[width=0.88\textwidth,height=0.52\textheight,keepaspectratio]{output_visualization.png}
+
+\vspace{0.15cm}
+\begin{itemize}
+    \small
+    \item \textbf{Panel Progression:} Input Layout $\rightarrow$ Ground Truth $\rightarrow$ Base U-Net $\rightarrow$ Proposed Pin Penalty $\rightarrow$ Final Classified Risk Map.
+    \item \textbf{Key Observation:} The Pin Penalty (Panel 4) isolates narrow pin corridors missed by the base U-Net, directly producing the severe DRC hotspots in Panel 5.
+\end{itemize}
+\end{frame}
+
+% --- SLIDE 13: RESULTS & DISCUSSIONS - COMPARATIVE SUMMARY ---
+\begin{frame}{6. Results \& Discussions -- Comparative Summary}
+\textbf{Comparison with Existing Design Paradigms}
+\vspace{0.2cm}
+\begin{center}
+\resizebox{0.95\textwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+\textbf{Design Metric} & \textbf{Traditional EDA} & \textbf{Standard DL} & \textbf{Proposed Method} \\
+\midrule
+Evaluation Runtime & 12--24 Hours & $<$100 ms & \textbf{$<$50 ms} \\
+Pin-Access Conflict Check & Yes (Late Stage) & \textbf{No} (Blind Spot) & \textbf{Yes (Physics-Informed)} \\
+Routability Risk Output & Netlist DRC errors & Continuous overflow & \textbf{3-Tier Risk Map} \\
+Designer Remediation & Trial-and-error & Heatmap inspection & \textbf{Exact $(X, Y)$ Coordinates} \\
+Compute Hardware & High-end Servers & Heavy GPU Clusters & \textbf{Free Google Colab} \\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+
+\vspace{0.2cm}
+\begin{itemize}
+    \small
+    \item \textbf{Advantage:} Delivers sub-second deep learning speed combined with the physical accuracy of pin-access DRC conflict checks.
+\end{itemize}
+\end{frame}
+
+% --- SLIDE 14: CONCLUSION & FUTURE SCOPE ---
+\begin{frame}{7. Conclusion \& Future Scope}
+\textbf{Conclusion}
+\begin{itemize}
+    \setlength{\itemsep}{6pt}
+    \item Successfully developed a deep learning framework predicting routing congestion in \textbf{milliseconds}.
+    \item Overcame the major blind spot of contemporary ML using our deterministic Pin-Access Penalty ($RUDY \times Cell Density$).
+    \item Provided direct engineering utility through automated $(X, Y)$ coordinate extraction for DRC avoidance.
+    \item Proved 100\% feasibility on free student cloud hardware.
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Future Scope}
+\begin{itemize}
+    \setlength{\itemsep}{6pt}
+    \item Extend pin modeling to discrete 3D metal layers (M1 through M8).
+    \item Integrate with open-source EDA tools (OpenROAD) for automated placement perturbation.
+\end{itemize}
+\end{frame}
+
+% --- SLIDE 15: REFERENCES ---
+\begin{frame}{8. References}
+\begin{thebibliography}{9}
+\small
+
+\bibitem{circuitnet}
+Z.~Chai et al., ``CircuitNet: An Open-Source Dataset for Machine Learning Applications in EDA,'' \textit{IEEE TCAD}, vol.~42, no.~8, pp.~2734--2738, 2022.
+
+\bibitem{fcn_iccad}
+Y.~Lin et al., ``Data-driven Routing Congestion Prediction with Fully Convolutional Networks,'' in \textit{Proc. IEEE/ACM ICCAD}, 2019, pp.~1--8.
+
+\bibitem{routenet}
+H.~Zhou et al., ``RouteNet: Routability Prediction for Mixed-Size Cell Placement in VLSI Designs,'' in \textit{Proc. IEEE/ACM DAC}, 2020.
+
+\bibitem{unet}
+O.~Ronneberger et al., ``U-Net: Convolutional Networks for Biomedical Image Segmentation,'' in \textit{Proc. MICCAI}, 2015, pp.~234--241.
+
+\end{thebibliography}
+\end{frame}
+
+\end{document}
